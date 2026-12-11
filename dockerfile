@@ -1,5 +1,7 @@
-FROM node:12-alpine
+FROM node:lts-alpine
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 COPY . .
-RUN yarn install --production
-CMD ["node", "/app/src/index.js"]
+EXPOSE 3000
+CMD ["node", "src/index.js"]
